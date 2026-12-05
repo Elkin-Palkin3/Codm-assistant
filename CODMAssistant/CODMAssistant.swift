@@ -39,8 +39,10 @@ final class NetworkStatus: ObservableObject {
         monitor.pathUpdateHandler = { [weak self] path in
             Task { @MainActor in
                 self?.connection = path.status == .satisfied ? "Подключено" : "Нет соединения"
-                if path.usesWiFi { self?.interface = "Wi-Fi" }
-                else if path.usesCellular { self?.interface = "Сотовая сеть" }
+                if path.usesInterfaceType(.wifi)
+ { self?.interface = "Wi-Fi" }
+                else if path.usesInterfaceType(.cellular)
+ { self?.interface = "Сотовая сеть" }
                 else { self?.interface = "Неизвестно" }
             }
         }
